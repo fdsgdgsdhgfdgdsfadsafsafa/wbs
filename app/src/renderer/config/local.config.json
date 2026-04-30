@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "deviceId": "",
+  "factoryId": "default",
+  "deviceName": "",
+  "supportedProductTypes": ["sheet", "coil", "multiCoil", "multiPack"],
+  "localSettings": {
+    "enableFinancialIntegration": false,
+    "defaultProductType": "sheet",
+    "printOnSave": true,
+    "autoWeighOnConnect": false
+  },
+  "tabVisibility": {
+    "sheet": true,
+    "coil": true,
+    "multiCoil": true,
+    "multiPack": true
+  },
+  "fieldVisibility": {
+    "sheet": {
+      "batchNo": true,
+      "subBatchNo": true,
+      "productionOrderNo": true,
+      "labelSpecification": true,
+      "thickness": true,
+      "width": true,
+      "length": true,
+      "alloyGrade": true,
+      "alloyTemper": true,
+      "productUse": true,
+      "packageQuantity": true,
+      "palletWeight": true,
+      "packagingWeight": true,
+      "tareWeight": true,
+      "grossWeight": true,
+      "netWeight": true
+    },
+    "coil": {
+      "batchNo": true,
+      "subBatchNo": true,
+      "productionOrderNo": true,
+      "labelSpecification": true,
+      "thickness": true,
+      "width": true,
+      "alloyGrade": true,
+      "alloyTemper": true,
+      "productUse": true,
+      "packageQuantity": true,
+      "coilWeight": true,
+      "packagingWeight": true,
+      "tareWeight": true,
+      "grossWeight": true,
+      "netWeight": true
+    },
+    "multiCoil": {
+      "batchNo": true,
+      "productionOrderNo": true,
+      "alloyGrade": true,
+      "alloyTemper": true,
+      "productUse": true
+    },
+    "multiPack": {
+      "batchNo": true,
+      "productionOrderNo": true,
+      "alloyGrade": true,
+      "alloyTemper": true,
+      "packageQuantity": true,
+      "palletWeight": true,
+      "packagingWeight": true
+    }
+  }
+}

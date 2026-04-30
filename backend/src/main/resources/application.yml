@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:weighbarcodedb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true  # TODO: disable in production via application-prod.yml
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: embedded
+
+server:
+  port: 8080
+
+weigh-barcode:
+  jwt:
+    secret: ${WEIGH_BARCODE_JWT_SECRET:weigh-barcode-secret-key-change-in-production-min-256-bits-long}
+    expiration-ms: 86400000
+  client:
+    offline-timeout-ms: 15000
+    offline-scan-interval-ms: 5000

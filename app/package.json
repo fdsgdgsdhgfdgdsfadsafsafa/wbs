@@ -1,0 +1,59 @@
+{
+  "name": "weigh-barcode-app",
+  "version": "1.0.0",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "pack": "electron-vite build && electron-builder",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.0",
+    "axios": "^1.6.0",
+    "electron-updater": "^6.8.3",
+    "pinia": "^2.1.0",
+    "serialport": "^10.0.0",
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.0",
+    "@types/node": "^20.0.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "@vue/tsconfig": "^0.5.0",
+    "electron": "^22.3.27",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^2.0.0",
+    "jsdom": "^24.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "build": {
+    "appId": "com.weighbarcode.app",
+    "productName": "\u79f0\u91cd\u6761\u7801\u7cfb\u7edf",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/serialport/**/*",
+      "**/node_modules/@serialport/**/*",
+      "**/node_modules/electron-updater/**/*"
+    ],
+    "win": {
+      "target": ["nsis", "zip"],
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true
+    }
+  }
+}

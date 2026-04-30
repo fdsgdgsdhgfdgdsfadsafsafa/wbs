@@ -1,0 +1,11 @@
+package com.weighbarcode.common;
+
+public enum ErrorCode {
+    SERIAL_PORT_NOT_FOUND,
+    SERIAL_PORT_OCCUPIED,
+    SERIAL_READ_TIMEOUT,
+    SCALE_PROTOCOL_INVALID,
+    SCALE_DATA_CORRUPTED,
+    LOCAL_WS_AUTH_FAILED,
+    BACKEND_UNREACHABLE
+}

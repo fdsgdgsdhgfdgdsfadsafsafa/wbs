@@ -1,0 +1,59 @@
+stages:
+  - build
+  - push
+  - deploy
+
+variables:
+  BACKEND_IMAGE: harbor.mtxxzx.com/mes/weigh-barcode-backend:$CI_COMMIT_REF_NAME
+
+# ─── Build ────────────────────────────────────────────────────────────────────
+
+build:backend:
+  stage: build
+  tags:
+    - docker-image-builder-01
+  script:
+    - docker build -t $BACKEND_IMAGE ./backend
+  only:
+    - staging
+    - production
+
+# ─── Push ─────────────────────────────────────────────────────────────────────
+
+push:backend:
+  stage: push
+  tags:
+    - docker-image-builder-01
+  script:
+    - docker push $BACKEND_IMAGE
+  only:
+    - staging
+    - production
+
+# ─── Deploy: Staging ──────────────────────────────────────────────────────────
+
+deploy:staging:backend:
+  stage: deploy
+  tags:
+    - yr-staging-02
+  script:
+    - docker pull $BACKEND_IMAGE
+    - docker stop weigh-barcode-backend || true
+    - docker rm weigh-barcode-backend || true
+    - docker run -d --name weigh-barcode-backend --restart unless-stopped -p 8060:8080 $BACKEND_IMAGE
+  only:
+    - staging
+
+# ─── Deploy: Production ───────────────────────────────────────────────────────
+
+deploy:production:backend:
+  stage: deploy
+  tags:
+    - center-ordinary-service-staging-01
+  script:
+    - docker pull $BACKEND_IMAGE
+    - docker stop weigh-barcode-backend || true
+    - docker rm weigh-barcode-backend || true
+    - docker run -d --name weigh-barcode-backend --restart unless-stopped -p 8060:8080 $BACKEND_IMAGE
+  only:
+    - production

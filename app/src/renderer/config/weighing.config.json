@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "currentFactoryId": "default",
+  "currentAreaId": "area1",
+  "factories": [
+    {
+      "factoryId": "default",
+      "factoryName": "默认厂区",
+      "factoryCode": "DEFAULT",
+      "areaPoints": [
+        { "areaId": "area1", "areaName": "1号包装点", "areaCode": "PACK01" },
+        { "areaId": "area2", "areaName": "2号包装点", "areaCode": "PACK02" }
+      ],
+      "tabs": [
+        { "key": "sheet", "label": "铝板称重", "visible": true },
+        { "key": "coil", "label": "铝卷称重", "visible": true },
+        { "key": "multiCoil", "label": "多卷铝卷称重", "visible": true },
+        { "key": "multiPack", "label": "多卷铝卷包装", "visible": true }
+      ],
+      "sheetFields": {
+        "batchNo": { "fieldName": "batchNo", "label": "批号", "visible": true, "required": true, "type": "text" },
+        "subBatchNo": { "fieldName": "subBatchNo", "label": "小批号", "visible": true, "required": false, "type": "text" },
+        "productionOrderNo": { "fieldName": "productionOrderNo", "label": "合同号", "visible": true, "required": false, "type": "text" },
+        "labelSpecification": { "fieldName": "labelSpecification", "label": "标签规格", "visible": true, "required": false, "type": "text" },
+        "thickness": { "fieldName": "thickness", "label": "厚", "visible": true, "required": false, "type": "number", "unit": "mm" },
+        "width": { "fieldName": "width", "label": "宽", "visible": true, "required": false, "type": "number", "unit": "mm" },
+        "length": { "fieldName": "length", "label": "长", "visible": true, "required": false, "type": "number", "unit": "mm" },
+        "alloyGrade": { "fieldName": "alloyGrade", "label": "合金牌号", "visible": true, "required": false, "type": "text" },
+        "alloyTemper": { "fieldName": "alloyTemper", "label": "合金状态", "visible": true, "required": false, "type": "text" },
+        "productUse": { "fieldName": "productUse", "label": "用途", "visible": true, "required": false, "type": "text" },
+        "packageQuantity": { "fieldName": "packageQuantity", "label": "包装片数/卷数", "visible": true, "required": false, "type": "number", "unit": "片/卷" },
+        "palletWeight": { "fieldName": "palletWeight", "label": "木托重", "visible": true, "required": false, "type": "number", "unit": "kg" },
+        "packagingWeight": { "fieldName": "packagingWeight", "label": "包装材料重", "visible": true, "required": false, "type": "number", "unit": "kg" },
+        "tareWeight": { "fieldName": "tareWeight", "label": "皮重", "visible": true, "required": false, "type": "number", "unit": "kg" },
+        "grossWeight": { "fieldName": "grossWeight", "label": "毛重", "visible": true, "required": false, "type": "number", "unit": "kg" },
+        "netWeight": { "fieldName": "netWeight", "label": "净重", "visible": true, "required": false, "type": "number", "unit": "kg" }
+      }
+    }
+  ]
+}
